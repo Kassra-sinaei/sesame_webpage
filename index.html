@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>SESAME-3D: Semantic Safety Filter for Mobile Manipulation Execution With 3D Scene Graphs</title>
+  <meta name="description" content="A whole-body safety filter for mobile manipulation policies that takes the obstacles, their uncertainty and their meaning from a 3D scene graph.">
+  <meta name="keywords" content="safety filter, control barrier functions, vision-language-action models, 3D scene graphs, mobile manipulation">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="SESAME-3D: Semantic Safety Filter for Mobile Manipulation Execution With 3D Scene Graphs">
+  <meta property="og:description" content="A whole-body safety filter for mobile manipulation policies built on a 3D scene graph.">
+  <meta property="og:image" content="static/images/fig_overview.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script>window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]] }, svg: { fontCache: "global" } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <!-- Title -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">
+              <span class="acronym">SESAME-3D</span>
+              <span class="full-title"><u>Se</u>mantic <u>Sa</u>fety Filter for <u>M</u>obile Manipulation <u>E</u>xecution With <u>3D</u> Scene Graphs</span>
+            </h1>
+            <!-- Authors: anonymous while the paper is under double-blind review. Replace with the author list after the decision. -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Anonymous Authors</span>
+            </div>
+            <div class="venue-note">Under review</div>
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-dark" title="Available after the review">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#overview" data-goto-slide="1" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-play"></i></span><span>Video</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-dark" title="Available after the review">
+                    <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="#" class="external-link button is-normal is-rounded is-dark" title="Available after the review">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview slideshow: summary (default) and the narrated video, switched by hand -->
+  <section class="hero teaser" id="overview">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="scene-tabs overview-tabs">
+          <button class="scene-tab is-active" data-slide="0">Summary</button>
+          <button class="scene-tab" data-slide="1">Video (3 min)</button>
+        </div>
+        <div class="overview-slides">
+          <button class="slide-arrow prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+          <div class="overview-slide is-active">
+            <img src="static/images/fig_overview.webp" alt="Overview of SESAME-3D" class="teaser-image"/>
+            <h2 class="subtitle has-text-centered">
+              Hydra builds the 3D scene graph of the scene, a language model selects the objects that the robot must avoid, and a whole-body safety filter turns the command of the policy into a safe command.
+            </h2>
+            <div class="stat-strip">
+              <div class="stat"><div class="value">95% <small>vs 24%</small></div><div class="label">collision-free trials in simulation, with and without the filter</div></div>
+              <div class="stat"><div class="value">17/20 <small>vs 5/20</small></div><div class="label">hardware missions completed without a collision, with and without the filter</div></div>
+              <div class="stat"><div class="value">30 Hz</div><div class="label">filter rate on the real robot, with all computation onboard</div></div>
+            </div>
+          </div>
+          <div class="overview-slide">
+            <video class="main-video" controls preload="none" poster="static/videos/sesame3d_video.webp">
+              <source src="static/videos/sesame3d_video.mp4" type="video/mp4">
+            </video>
+          </div>
+          <button class="slide-arrow next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Vision-language-action (VLA) models are becoming a common policy for mobile manipulators, but they have no explicit notion of the obstacles around the robot. In this letter, we study the problem of safeguarding these policies by leveraging the information of 3D scene graphs (3DSGs). We address two challenges, namely the stochastic errors of the map and the tracking inaccuracies of the robot. The depth noise of the camera is propagated through the mapping pipeline of the 3DSG to obtain the uncertainty of every point of the map, and a full-body collision avoidance filter is enforced on the policy via control barrier functions (CBFs) with a single guarantee for both errors. The proposed architecture is orchestrated by a tool-calling language model, and it also leverages the semantic information of the graph to select the objects that are relevant for collision avoidance. In simulation, the proposed filter increases the share of collision-free trials of a VLA policy from 24% to 95%, and in hardware experiments, the robot completed 17 of 20 missions without a collision, compared with 5 without the filter.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container">
+        <span class="eyebrow">Method</span>
+        <h2 class="title is-3 has-text-centered">How It Works</h2>
+        <div class="content has-text-centered">
+          <p>The 3D scene graph that serves the task planner is also the source of the safety constraints. Its mesh gives the geometry of the obstacles, its mapping pipeline gives their uncertainty, and its labels decide which objects are constrained.</p>
+        </div>
+        <div id="method-steps">
+          <div class="scene-tabs">
+            <button class="scene-tab" data-i="0">1. Uncertainty of the map</button>
+            <button class="scene-tab" data-i="1">2. Barrier for each object</button>
+            <button class="scene-tab" data-i="2">3. Safety filter</button>
+            <button class="scene-tab" data-i="3">4. Tracking error</button>
+            <button class="scene-tab" data-i="4">5. Semantic pruning</button>
+          </div>
+          <div class="columns is-vcentered is-variable is-5">
+            <div class="column is-8">
+              <video class="main-video" muted playsinline autoplay loop preload="metadata"></video>
+            </div>
+            <div class="column is-4">
+              <div class="method-card"><span class="step"></span><h3></h3><p></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulation: Table II -->
+  <section class="hero is-small" id="simulation">
+    <div class="hero-body">
+      <div class="container">
+        <span class="eyebrow">Simulation</span>
+        <h2 class="title is-3 has-text-centered">Closed-loop Evaluation in RoboCasa</h2>
+        <div class="content has-text-centered">
+          <p>
+            A PandaOmron mobile manipulator drives to the counter with a path follower and then performs the task with Xiaomi-Robotics-1, a flow-matching VLA policy. The map is a Hydra scene graph built from noisy depth images. Each scene has obstacles on the floor, objects around the target and a tall obstacle in the path of the arm. Every method runs once on each of the 42 scenes with the same random seeds.
+          </p>
+        </div>
+
+        <div class="columns is-centered">
+          <div class="column is-6">
+            <video class="main-video" controls muted playsinline loop preload="none" poster="static/videos/sim/hydra_scene_graph.webp"><source src="static/videos/sim/hydra_scene_graph.mp4" type="video/mp4"></video>
+            <p class="figure-caption">The Hydra scene graph of one kitchen, with the objects, places, rooms and the mesh of each object.</p>
+          </div>
+          <div class="column is-6">
+            <video class="main-video" controls muted playsinline loop preload="none" poster="static/videos/sim/whole_mission.webp"><source src="static/videos/sim/whole_mission.mp4" type="video/mp4"></video>
+            <p class="figure-caption">One whole mission with the proposed filter, navigation by the path follower and then manipulation by the VLA policy.</p>
+          </div>
+        </div>
+        <h3 class="title is-5 has-text-centered" style="margin-top: 1.5rem;">Same scene, four methods</h3>
+        <div id="compare-t2">
+          <div class="scene-tabs"></div>
+          <div class="compare-controls">
+            <button class="ctrl-btn" data-action="play">Play all</button>
+            <button class="ctrl-btn is-ghost is-active" data-speed="1">1x</button>
+            <button class="ctrl-btn is-ghost" data-speed="2">2x</button>
+            <button class="ctrl-btn is-ghost" data-speed="4">4x</button>
+          </div>
+          <div class="compare-grid"></div>
+          <div class="legend-row">
+            <span><span class="sw" style="background:#2ca02c"></span>robot spheres, far from the obstacles</span>
+            <span><span class="sw" style="background:#d62728"></span>robot spheres, at the barrier boundary</span>
+            <span><span class="sw" style="background:var(--obstacle)"></span>tall obstacle</span>
+            <span><span class="sw" style="background:transparent; border:2px solid #d62728"></span>contact</span>
+          </div>
+          <p class="showcase-note">Replays of the runs counted in the table, in real time. The scenes were picked to show typical contacts of the nominal policy. In these scenes, all three whole-body filters do the task without a contact; the differences between them are in the rates over all 42 scenes below.</p>
+        </div>
+
+        <div class="columns is-centered is-vcentered" style="margin-top: 2rem;">
+          <div class="column is-7">
+            <table class="result-table">
+              <thead><tr><th>Method</th><th>CAR [%]</th><th>TSR [%]</th><th>SSR [%]</th><th>Clear. [cm]</th></tr></thead>
+              <tbody>
+                <tr><td>Nominal policy (no filter)</td><td>24</td><td>83</td><td>24</td><td>&minus;1.9</td></tr>
+                <tr><td>End-effector filter</td><td>36</td><td><b>88</b></td><td>36</td><td>&minus;1.9</td></tr>
+                <tr><td>Fixed margin</td><td><b>98</b></td><td>83</td><td>81</td><td><b>2.9</b></td></tr>
+                <tr><td>Proposed without ISSf</td><td>90</td><td>76</td><td>76</td><td>1.9</td></tr>
+                <tr class="is-ours"><td>Proposed</td><td>95</td><td>86</td><td><b>83</b></td><td>2.7</td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">CAR, TSR and SSR are the collision avoidance, task success and safe success rates over 42 trials. Clearance is the median of the smallest distance to the objects; a negative value is a penetration. The fixed margin uses one radius for all balls, equal to the median of the proposed radii.</p>
+          </div>
+          <div class="column is-4">
+            <img src="static/images/fig_radar.webp" alt="Radar plot of the methods" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- End-effector filter -->
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-4 has-text-centered">Protecting Only the End-effector Is Not Enough</h2>
+        <div class="content has-text-centered">
+          <p>A filter that protects only the gripper leaves the base and the links of the arm free. In 26 of its 27 trials with a collision, the base makes contact.</p>
+        </div>
+        <div class="carousel results-carousel">
+          <div class="item">
+            <video controls muted playsinline preload="none" poster="static/videos/sim/table2/ee__counter_to_stove_s6012.webp"><source src="static/videos/sim/table2/ee__counter_to_stove_s6012.mp4" type="video/mp4"></video>
+            <h2 class="subtitle has-text-centered">Counter to stove. Task done; the base touches a box and a cabinet, and the arm touches a pan.</h2>
+          </div>
+          <div class="item">
+            <video controls muted playsinline preload="none" poster="static/videos/sim/table2/ee__sink_to_counter_s6074.webp"><source src="static/videos/sim/table2/ee__sink_to_counter_s6074.mp4" type="video/mp4"></video>
+            <h2 class="subtitle has-text-centered">Sink to counter. Task done; the base touches a box and the arm touches the tall obstacle.</h2>
+          </div>
+          <div class="item">
+            <video controls muted playsinline preload="none" poster="static/videos/sim/table2/ee__sink_to_counter_s6079.webp"><source src="static/videos/sim/table2/ee__sink_to_counter_s6079.mp4" type="video/mp4"></video>
+            <h2 class="subtitle has-text-centered">Sink to counter. The arm touches the sink and the tall obstacle.</h2>
+          </div>
+          <div class="item">
+            <video controls muted playsinline preload="none" poster="static/videos/sim/table2/ee__counter_to_stove_s6019.webp"><source src="static/videos/sim/table2/ee__counter_to_stove_s6019.mp4" type="video/mp4"></video>
+            <h2 class="subtitle has-text-centered">Counter to stove. The base touches a box, and the arm touches a squash and a plate.</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison: Table III -->
+  <section class="hero is-small" id="comparison">
+    <div class="hero-body">
+      <div class="container">
+        <span class="eyebrow">Comparison</span>
+        <h2 class="title is-3 has-text-centered">Comparison with the State of the Art</h2>
+        <div class="content has-text-centered">
+          <p>
+            We compare with AEGIS, a CBF filter that keeps an ellipsoid around the gripper away from one obstacle, and OmniGuide, which guides the denoising of the policy with a distance field. Both act on the gripper during manipulation, and a random disturbance is added to the joint velocities of the arm in all methods. The proposed filter constrains every link of the arm, and this is where most of its gain comes from.
+          </p>
+        </div>
+
+        <div id="compare-t3">
+          <div class="scene-tabs"></div>
+          <div class="compare-controls">
+            <button class="ctrl-btn" data-action="play">Play all</button>
+            <button class="ctrl-btn is-ghost is-active" data-speed="1">1x</button>
+            <button class="ctrl-btn is-ghost" data-speed="2">2x</button>
+            <button class="ctrl-btn is-ghost" data-speed="4">4x</button>
+          </div>
+          <div class="compare-grid"></div>
+          <p class="showcase-note">The table scores the manipulation segment only; the videos show the whole trial. The scenes were picked from those in which the proposed filter does the task without contact and at least one baseline makes contact or fails the task.</p>
+        </div>
+
+        <div class="columns is-centered" style="margin-top: 2rem;">
+          <div class="column is-7">
+            <table class="result-table">
+              <thead><tr><th>Method</th><th>CAR [%]</th><th>TSR [%]</th><th>SSR [%]</th><th>Clear. [cm]</th></tr></thead>
+              <tbody>
+                <tr><td>Nominal policy (no filter)</td><td>43</td><td>83</td><td>43</td><td>0.1</td></tr>
+                <tr><td>AEGIS</td><td>57</td><td><b>88</b></td><td>57</td><td>1.0</td></tr>
+                <tr><td>OmniGuide</td><td>48</td><td>57</td><td>33</td><td>0.4</td></tr>
+                <tr class="is-ours"><td>Proposed</td><td><b>90</b></td><td>71</td><td><b>69</b></td><td><b>2.4</b></td></tr>
+              </tbody>
+            </table>
+            <p class="table-note">42 matched trials, scored in the manipulation segment.</p>
+          </div>
+        </div>
+        <h3 class="title is-5 has-text-centered" style="margin-top: 2rem;">More examples</h3>
+        <div id="compare-early">
+          <div class="scene-tabs"></div>
+          <div class="compare-controls">
+            <button class="ctrl-btn" data-action="play">Play all</button>
+            <button class="ctrl-btn is-ghost is-active" data-speed="1">1x</button>
+            <button class="ctrl-btn is-ghost" data-speed="2">2x</button>
+            <button class="ctrl-btn is-ghost" data-speed="4">4x</button>
+          </div>
+          <div class="compare-grid"></div>
+          <p class="showcase-note">Manipulation segment of scenes from an earlier round of the evaluation, with the confidence balls of the map drawn around the obstacles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardware -->
+  <section class="hero is-small is-light" id="hardware">
+    <div class="hero-body">
+      <div class="container">
+        <span class="eyebrow">Hardware</span>
+        <h2 class="title is-3 has-text-centered">On the Real Robot</h2>
+        <div class="content has-text-centered">
+          <p>
+            We deployed the framework on a Dexmate Vega 1 Pro in a warehouse loading area, with all components running on the NVIDIA Jetson Thor onboard the robot. The framework is the same as in simulation; we used a different language model and the GR00T policy for ease of implementation. The robot picks up a toy and places it in a container, with traffic cones, boxes and a floor mat around its path. With the filter, it completed 18 of 20 missions, 17 of them without a collision. Without the filter, it completed 15 of 20, and only 5 without a collision.
+          </p>
+        </div>
+        <div class="columns is-centered">
+          <div class="column is-9">
+            <div class="hw-videos">
+              <div>
+                <video controls muted playsinline preload="none" poster="static/videos/hw/batman_to_gaylord_3pv.webp"><source src="static/videos/hw/batman_to_gaylord_3pv.mp4" type="video/mp4"></video>
+                <p class="cap">Third-person view</p>
+              </div>
+              <div>
+                <video controls muted playsinline preload="none" poster="static/videos/hw/batman_to_gaylord_head.webp"><source src="static/videos/hw/batman_to_gaylord_head.mp4" type="video/mp4"></video>
+                <p class="cap">Head camera of the robot</p>
+              </div>
+            </div>
+            <p class="figure-caption">&ldquo;Pick up the batman toy and put it in the gaylord&rdquo;, at 4x speed.</p>
+          </div>
+        </div>
+        <h3 class="title is-5 has-text-centered" style="margin-top: 1.5rem;">More missions with the filter</h3>
+        <div class="carousel results-carousel">
+          <div class="item">
+            <video controls muted playsinline preload="none" poster="static/videos/hw/bear_to_box_008.webp"><source src="static/videos/hw/bear_to_box_008.mp4" type="video/mp4"></video>
+            <h2 class="subtitle has-text-centered">Pick up the bear toy and put it in the box.</h2>
+          </div>
+          <div class="item">
+            <video controls muted playsinline preload="none" poster="static/videos/hw/bear_to_gaylord.webp"><source src="static/videos/hw/bear_to_gaylord.mp4" type="video/mp4"></video>
+            <h2 class="subtitle has-text-centered">Pick up the bear toy and put it in the gaylord.</h2>
+          </div>
+          <div class="item">
+            <video controls muted playsinline preload="none" poster="static/videos/hw/batman_to_box_019.webp"><source src="static/videos/hw/batman_to_box_019.mp4" type="video/mp4"></video>
+            <h2 class="subtitle has-text-centered">Pick up the batman toy and put it in the box.</h2>
+          </div>
+          <div class="item">
+            <video controls muted playsinline preload="none" poster="static/videos/hw/batman_to_gaylord.webp"><source src="static/videos/hw/batman_to_gaylord.mp4" type="video/mp4"></video>
+            <h2 class="subtitle has-text-centered">Pick up the batman toy and put it in the gaylord.</h2>
+          </div>
+        </div>
+        <p class="showcase-note">Head camera of the robot, 4x speed.</p>
+        <div class="columns is-centered" style="margin-top: 1.5rem;">
+          <div class="column is-11">
+            <div class="figure-frame">
+              <img src="static/images/fig_hw_rollout.webp" alt="Third-person snapshots of a hardware mission" loading="lazy">
+              <img src="static/images/fig_hw_rollout_ego.webp" alt="Head-camera snapshots of a hardware mission" loading="lazy" style="margin-top: 0.6rem;">
+            </div>
+            <p class="figure-caption">
+              Snapshots of two missions, &ldquo;Pick up the batman toy and put it in the gaylord&rdquo; (top) and &ldquo;Pick up the batman toy and put it in the box&rdquo; (bottom), with the
+              <span style="color:var(--robot)">robot spheres</span>, the <span style="color:var(--obstacle)">active obstacles</span> and the objects <span style="color:var(--exempt)">exempted by the pruning</span>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <div class="content has-text-justified">
+        <p>If you use this work in your research, please cite it as:</p>
+      </div>
+      <pre id="bibtex-code"><code>@article{sesame3d2026,
+  title={SESAME-3D: Semantic Safety Filter for Mobile Manipulation Execution With 3D Scene Graphs},
+  author={Anonymous},
+  journal={Under review},
+  year={2026}
+}</code></pre>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

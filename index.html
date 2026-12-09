@@ -60,11 +60,6 @@
                   </a>
                 </span>
                 <span class="link-block">
-                  <a href="#overview" data-goto-slide="1" class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-play"></i></span><span>Video</span>
-                  </a>
-                </span>
-                <span class="link-block">
                   <a href="#" class="external-link button is-normal is-rounded is-dark" title="Available after the review">
                     <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
                   </a>
@@ -82,16 +77,11 @@
     </div>
   </section>
 
-  <!-- Overview slideshow: summary (default) and the narrated video, switched by hand -->
+  <!-- Overview (the narrated video is left out of the review copy) -->
   <section class="hero teaser" id="overview">
     <div class="hero-body">
       <div class="container is-max-desktop">
-        <div class="scene-tabs overview-tabs">
-          <button class="scene-tab is-active" data-slide="0">Summary</button>
-          <button class="scene-tab" data-slide="1">Video (3 min)</button>
-        </div>
         <div class="overview-slides">
-          <button class="slide-arrow prev" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
           <div class="overview-slide is-active">
             <img src="static/images/fig_overview.webp" alt="Overview of SESAME-3D" class="teaser-image"/>
             <h2 class="subtitle has-text-centered">
@@ -103,12 +93,6 @@
               <div class="stat"><div class="value">30 Hz</div><div class="label">filter rate on the real robot, with all computation onboard</div></div>
             </div>
           </div>
-          <div class="overview-slide">
-            <video class="main-video" controls preload="none" poster="static/videos/sesame3d_video.webp">
-              <source src="static/videos/sesame3d_video.mp4" type="video/mp4">
-            </video>
-          </div>
-          <button class="slide-arrow next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
         </div>
       </div>
     </div>

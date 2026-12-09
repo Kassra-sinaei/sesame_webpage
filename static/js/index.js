@@ -139,7 +139,7 @@ function setupSteps() {
 // Overview slideshow: changes slide only on a click, starts on the summary.
 function setupOverview() {
   const root = document.getElementById("overview");
-  if (!root) return;
+  if (!root || !root.querySelector("video")) return;
   const slides = root.querySelectorAll(".overview-slide");
   const tabs = root.querySelectorAll(".overview-tabs .scene-tab");
   const video = root.querySelector("video");
